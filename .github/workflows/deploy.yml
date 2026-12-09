@@ -1,0 +1,79 @@
+# Publishes andrewgaldys.com to GitHub Pages: this repository's pages at the root, and the
+# property map (github.com/andrewgaldys/property-appraiser-2, built from its main branch) at
+# /propertymap/.
+#
+# Settings -> Pages -> Source must be "GitHub Actions" (the custom domain stays set there).
+# Runs on every push to main, by hand (Actions -> Deploy -> Run workflow, or
+# `gh workflow run deploy.yml -R andrewgaldys/andrewgaldys-site`), and once a day, so the map
+# also picks up changes pushed to its own repository.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Check out the property map
+        uses: actions/checkout@v4
+        with:
+          repository: andrewgaldys/property-appraiser-2
+          path: propertymap
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: propertymap/web/package-lock.json
+
+      - name: Build the property map
+        working-directory: propertymap/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Put the site together
+        run: |
+          mkdir -p _site/propertymap
+          rsync -a --exclude '.git' --exclude '.github' site/ _site/
+          cp -R propertymap/web/dist/. _site/propertymap/
+          test -f _site/index.html
+          test -f _site/propertymap/index.html
+          test -f _site/propertymap/data/manifest.json
+          du -sh _site _site/propertymap
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
