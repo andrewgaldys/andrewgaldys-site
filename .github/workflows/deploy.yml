@@ -3,9 +3,9 @@
 # /propertymap/.
 #
 # Before the map is built, its radar (city and county agendas, Miami-Dade zoning and development
-# cases, and the two signals built from them) is fetched again (pipeline/refresh_live.py in the map's
-# repository). The map's notice shows when that last ran and when it runs next. If the fetch fails,
-# the map keeps the radar it was committed with and the site still deploys.
+# cases, and the two signals built from them) and its South Florida real estate headlines are fetched
+# again (pipeline/refresh_live.py in the map's repository). The map's notice shows when that last ran
+# and when it runs next. If a fetch fails, the map keeps what it had and the site still deploys.
 #
 # Settings -> Pages -> Source must be "GitHub Actions" (the custom domain stays set there).
 # Runs on every push to main, by hand (Actions -> Deploy -> Run workflow, or
@@ -68,17 +68,19 @@ jobs:
           path: propertymap/pipeline/raw/cadastral_all
           key: allparcels-${{ steps.month.outputs.ym }}
 
-      # Agenda texts and parcel positions already read: kept between runs, so a day's run asks only for what changed.
-      - name: Agenda cache
+      # Agenda texts and parcel positions already read, and the headlines kept so far: carried between
+      # runs, so a day's run asks only for what changed and the news builds up over three weeks.
+      - name: Agenda and news cache
         uses: actions/cache@v4
         with:
           path: |
             propertymap/pipeline/raw/legistar
             propertymap/pipeline/raw/radar_centroids.json
+            propertymap/web/public/data/news.json
           key: radar-${{ github.run_id }}
           restore-keys: radar-
 
-      - name: Refresh the radar
+      - name: Refresh the radar and the news
         continue-on-error: true
         working-directory: propertymap
         run: python pipeline/refresh_live.py --every day --at-utc 09:30
