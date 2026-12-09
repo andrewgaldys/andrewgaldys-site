@@ -68,17 +68,24 @@ jobs:
           path: propertymap/pipeline/raw/cadastral_all
           key: allparcels-${{ steps.month.outputs.ym }}
 
-      # Agenda texts and parcel positions already read, and the headlines kept so far: carried between
-      # runs, so a day's run asks only for what changed and the news builds up over three weeks.
-      - name: Agenda and news cache
+      # Agenda texts and parcel positions already read: kept between runs, so a day's run asks only for what changed.
+      - name: Agenda cache
         uses: actions/cache@v4
         with:
           path: |
             propertymap/pipeline/raw/legistar
             propertymap/pipeline/raw/radar_centroids.json
-            propertymap/web/public/data/news.json
           key: radar-${{ github.run_id }}
           restore-keys: radar-
+
+      # The headlines and cover photos kept so far (a copy beside the published file, which the map's
+      # repository also carries): the news builds up over three weeks and each photo is looked up once.
+      - name: News cache
+        uses: actions/cache@v4
+        with:
+          path: propertymap/pipeline/raw/news.json
+          key: news-${{ github.run_id }}
+          restore-keys: news-
 
       - name: Refresh the radar and the news
         continue-on-error: true
