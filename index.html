@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Andrew Galdys | Real Estate</title>
-    
-    <!-- Tailwind CSS CDN -->
+    <meta name="description" content="Andrew Galdys studies finance and real estate at Florida Atlantic University and is building Property Appraiser 2.0, a 3D map of South Florida's commercial property.">
+    <meta property="og:title" content="Andrew Galdys">
+    <meta property="og:description" content="Building Property Appraiser 2.0, a 3D map of South Florida's commercial property.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://andrewgaldys.com/img/pa2-miami-1000.jpg">
+
     <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Inter -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind Configuration -->
+
     <script>
         tailwind.config = {
             theme: {
@@ -31,88 +33,133 @@
         }
     </script>
 
-    <!-- Base Styles for Zero-Scroll Integrity -->
     <style>
-        body {
-            overscroll-behavior: none;
-        }
+        a:focus-visible { outline: 2px solid #111111; outline-offset: 4px; border-radius: 2px; }
+        .tnum { font-variant-numeric: tabular-nums; }
     </style>
 </head>
-<!-- 
-  Layout Engine: CSS Grid
-  Mobile: 1 Column, 4 Rows (Images at top 15vh, Header, Nav, Footer)
-  Desktop: 2 Columns, 3 Rows (Left side gets Header/Nav/Footer, Right side gets Images spanning all rows)
--->
-<body class="bg-bone text-ink font-sans h-[100dvh] w-screen overflow-hidden grid grid-cols-1 grid-rows-[15vh_auto_1fr_auto] md:grid-cols-2 md:grid-rows-[auto_1fr_auto] box-border antialiased">
-    
-    <!-- 1. Header (Below Images on Mobile, Top-Left on Desktop) -->
-    <header class="flex flex-col p-6 pb-2 md:p-16 md:pb-8 col-start-1 row-start-2 md:col-start-1 md:row-start-1 z-10">
-        <h1 class="text-xl md:text-2xl font-medium tracking-wide text-ink">Andrew Galdys</h1>
-        <p class="text-xs md:text-sm text-charcoal mt-1 md:mt-2 tracking-widest uppercase">Real Estate</p>
-    </header>
+<body class="bg-bone text-ink font-sans antialiased">
 
-    <!-- 2. Navigation Links (Middle on Mobile, Middle-Left on Desktop) -->
-    <main class="flex flex-col justify-center p-6 pt-2 md:p-16 md:pt-0 col-start-1 row-start-3 md:col-start-1 md:row-start-2 z-10">
-        <nav class="flex flex-col space-y-4 md:space-y-10 items-start">
-            <a href="/about" class="text-3xl md:text-6xl font-medium tracking-tight text-ink hover:opacity-40 transition-opacity duration-300">About</a>
-            <a href="/models" class="text-3xl md:text-6xl font-medium tracking-tight text-ink hover:opacity-40 transition-opacity duration-300">Models</a>
-            <a href="/research" class="text-3xl md:text-6xl font-medium tracking-tight text-ink hover:opacity-40 transition-opacity duration-300">Research</a>
-            <a href="/projects" class="text-3xl md:text-6xl font-medium tracking-tight text-ink hover:opacity-40 transition-opacity duration-300">Projects</a>
-        </nav>
-    </main>
+    <div class="w-full max-w-5xl mx-auto px-6 md:px-16">
 
-    <!-- 3. Footer (Bottom on Mobile, Bottom-Left on Desktop) -->
-    <footer class="flex flex-col-reverse xl:flex-row justify-between items-start xl:items-end p-6 pt-0 md:p-16 md:pt-0 col-start-1 row-start-4 md:col-start-1 md:row-start-3 text-xs md:text-sm text-charcoal w-full gap-y-3 z-10">
-        <div class="flex flex-row space-x-6 md:space-x-6">
-            <a href="mailto:andrewgaldys.inbox@gmail.com" class="hover:text-ink hover:underline underline-offset-4 transition-all duration-300 tracking-wide">Email</a>
-            <a href="https://www.linkedin.com/in/andrewgaldys/" target="_blank" rel="noopener noreferrer" class="hover:text-ink hover:underline underline-offset-4 transition-all duration-300 tracking-wide">LinkedIn</a>
-        </div>
-    </footer>
+        <!-- Header -->
+        <header class="flex items-start justify-between gap-3 md:gap-6 pt-6 md:pt-16">
+            <a href="/" class="block whitespace-nowrap hover:opacity-60 transition-opacity duration-300">
+                <h1 class="text-xl md:text-2xl font-medium tracking-wide text-ink">Andrew Galdys</h1>
+                <p class="text-xs md:text-sm text-charcoal mt-1 tracking-widest uppercase">Real Estate</p>
+            </a>
+            <nav class="flex gap-4 md:gap-6 pt-1 text-[13px] md:text-sm text-charcoal tracking-wide" aria-label="Links">
+                <a href="/AndrewGaldys_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ink hover:underline underline-offset-4 transition-colors duration-300">Resume</a>
+                <a href="mailto:andrewgaldys.inbox@gmail.com" class="hover:text-ink hover:underline underline-offset-4 transition-colors duration-300">Email</a>
+                <a href="https://www.linkedin.com/in/andrewgaldys/" target="_blank" rel="noopener noreferrer" class="hover:text-ink hover:underline underline-offset-4 transition-colors duration-300">LinkedIn</a>
+            </nav>
+        </header>
 
-    <!-- 4. Image Gallery (Top on Mobile, Right Full-Height on Desktop) -->
-    <div class="col-start-1 row-start-1 md:col-start-2 md:row-start-1 md:row-span-3 relative bg-ink overflow-hidden w-full h-full z-0" id="gallery-container">
-        <img id="slide-a" src="bw1.jpg" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms] ease-in-out opacity-100">
-        <img id="slide-b" src="bw2.jpg" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1500ms] ease-in-out opacity-0">
+        <main>
+            <!-- Intro -->
+            <p class="mt-16 md:mt-28 max-w-3xl text-2xl md:text-4xl font-medium tracking-tight leading-snug md:leading-tight">
+                I study finance and real estate at Florida Atlantic University.
+                <span class="text-charcoal">Right now I&rsquo;m building a 3D map of South Florida&rsquo;s commercial property.</span>
+            </p>
+
+            <!-- Featured project -->
+            <section class="mt-20 md:mt-32" aria-labelledby="pa2">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-charcoal tracking-widest uppercase">
+                    <span>Project</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Web app</span>
+                    <span aria-hidden="true">&middot;</span>
+                    <span>Live</span>
+                </div>
+                <h2 id="pa2" class="mt-3 text-3xl md:text-5xl font-medium tracking-tight">Property Appraiser 2.0</h2>
+                <p class="mt-5 max-w-2xl text-base md:text-lg text-charcoal leading-relaxed">
+                    A 3D map of commercial property across six South Florida counties, Indian River to Miami-Dade. Every parcel opens to its full tax-roll record, sales and owner, with filters for deal signals and a radar of rezonings and public land deals.
+                </p>
+                <a href="/propertymap/" class="inline-block mt-6 text-base text-ink font-medium hover:underline underline-offset-4">Open the map &rarr;</a>
+
+                <figure class="mt-10 md:mt-14">
+                    <a href="/propertymap/#map=15.3/25.7685/-80.1935/-28/60" class="block hover:opacity-90 transition-opacity duration-300">
+                        <img
+                            src="/img/pa2-miami-1000.jpg"
+                            srcset="/img/pa2-miami-1000.jpg 1000w, /img/pa2-miami.jpg 2000w"
+                            sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
+                            width="2000" height="1250"
+                            alt="Property Appraiser 2.0 showing downtown Miami and Brickell in 3D: parcels drawn as blocks over satellite imagery, colored by asset class."
+                            class="w-full h-auto bg-ink">
+                    </a>
+                    <figcaption class="mt-3 text-sm text-charcoal">Downtown Miami. Each block&rsquo;s height is the parcel&rsquo;s assessed market value; its color is the asset class.</figcaption>
+                </figure>
+
+                <dl class="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 border-t border-ink/10 pt-8">
+                    <div>
+                        <dt class="text-xs text-charcoal tracking-widest uppercase">Parcels</dt>
+                        <dd class="mt-2 text-2xl md:text-3xl font-medium tracking-tight tnum">174,215</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-charcoal tracking-widest uppercase">Assessed value</dt>
+                        <dd class="mt-2 text-2xl md:text-3xl font-medium tracking-tight tnum">$447.6B</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-charcoal tracking-widest uppercase">Counties</dt>
+                        <dd class="mt-2 text-2xl md:text-3xl font-medium tracking-tight tnum">6</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-charcoal tracking-widest uppercase">Radar refresh</dt>
+                        <dd class="mt-2 text-2xl md:text-3xl font-medium tracking-tight">Daily</dd>
+                    </div>
+                </dl>
+
+                <figure class="mt-16 md:mt-20">
+                    <a href="/propertymap/#map=15.2/26.1205/-80.1435/-20/58&amp;p=504211110080" class="block hover:opacity-90 transition-opacity duration-300">
+                        <img
+                            src="/img/pa2-parcel-1000.jpg"
+                            srcset="/img/pa2-parcel-1000.jpg 1000w, /img/pa2-parcel.jpg 2000w"
+                            sizes="(min-width: 1024px) 896px, calc(100vw - 48px)"
+                            width="2000" height="1250"
+                            loading="lazy"
+                            alt="A parcel open in Property Appraiser 2.0: 200 S Federal Hwy, Fort Lauderdale, with market value, units, lot size, year built, an aerial photo, owner, last sale and signals."
+                            class="w-full h-auto bg-ink">
+                    </a>
+                    <figcaption class="mt-3 text-sm text-charcoal">Click any parcel for its full record: value, every recorded sale, owner, flood zone, and signals like out-of-area or long-term owners.</figcaption>
+                </figure>
+
+                <p class="mt-12 max-w-2xl text-sm md:text-base text-charcoal leading-relaxed">
+                    Built with TypeScript, MapLibre and PMTiles. A Python pipeline pulls the 2026 Florida tax roll, and a GitHub Actions job refreshes the radar and news every day.
+                </p>
+            </section>
+
+            <!-- Research -->
+            <section class="mt-24 md:mt-32" aria-labelledby="research">
+                <h2 id="research" class="text-xs text-charcoal tracking-widest uppercase">Research</h2>
+                <ul class="mt-4 border-y border-ink/10">
+                    <li>
+                        <a href="/research-lummus-parc" class="group block py-8 md:py-10">
+                            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-charcoal tracking-widest uppercase">
+                                <span>October 8, 2026</span>
+                                <span aria-hidden="true">&middot;</span>
+                                <span>Multifamily</span>
+                            </div>
+                            <h3 class="mt-3 text-xl md:text-3xl font-medium tracking-tight group-hover:opacity-50 transition-opacity duration-300">
+                                Why the $167M Headline on This Miami Deal Doesn&rsquo;t Tell the Whole Story
+                            </h3>
+                            <p class="mt-3 max-w-2xl text-sm md:text-base text-charcoal leading-relaxed">
+                                I tried to add up the financing on Miami&rsquo;s Gallery at Lummus Parc and it didn&rsquo;t work. A look at the capital stack, the land lease, and what 83% affordable really means.
+                            </p>
+                            <span class="inline-block mt-4 text-sm text-ink group-hover:underline underline-offset-4">Read &rarr;</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-24 md:mt-32 pb-10 md:pb-16 flex flex-wrap gap-x-6 gap-y-3 text-xs md:text-sm text-charcoal tracking-wide">
+            <a href="/AndrewGaldys_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-ink hover:underline underline-offset-4 transition-colors duration-300">Resume</a>
+            <a href="mailto:andrewgaldys.inbox@gmail.com" class="hover:text-ink hover:underline underline-offset-4 transition-colors duration-300">Email</a>
+            <a href="https://www.linkedin.com/in/andrewgaldys/" target="_blank" rel="noopener noreferrer" class="hover:text-ink hover:underline underline-offset-4 transition-colors duration-300">LinkedIn</a>
+        </footer>
+
     </div>
 
-    <!-- JavaScript for 3-Second Image Rotation -->
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const images = [
-                'bw1.jpg', 'bw2.jpg', 'bw3.jpg', 'bw6.jpg'
-            ];
-            
-            let currentIndex = 0;
-            const slideA = document.getElementById('slide-a');
-            const slideB = document.getElementById('slide-b');
-            let activeSlide = 'a'; 
-
-            // Preload the next image to prevent network flickering
-            const preload = new Image();
-            preload.src = images[1];
-
-            // Set rotation to 6000 milliseconds (3 seconds)
-            setInterval(() => {
-                currentIndex = (currentIndex + 1) % images.length;
-                const nextImageSrc = images[currentIndex];
-
-                if (activeSlide === 'a') {
-                    slideB.src = nextImageSrc;
-                    slideB.classList.remove('opacity-0');
-                    slideB.classList.add('opacity-100');
-                    slideA.classList.remove('opacity-100');
-                    slideA.classList.add('opacity-0');
-                    activeSlide = 'b';
-                } else {
-                    slideA.src = nextImageSrc;
-                    slideA.classList.remove('opacity-0');
-                    slideA.classList.add('opacity-100');
-                    slideB.classList.remove('opacity-100');
-                    slideB.classList.add('opacity-0');
-                    activeSlide = 'a';
-                }
-            }, 6000); 
-        });
-    </script>
 </body>
 </html>
